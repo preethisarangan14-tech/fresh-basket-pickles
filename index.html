@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Basket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-KwwrxlJHdWMNHjfTg_RIEaUfXuZ1R6ktGIqn3UIg8w&s=10" width="80" height="80">
+        <div class="logo-text">
+            <h2>Fresh Basket</h2>
+            <span>& PICKLES </span>
+        </div>
+    </div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('products')">Products</button>
+        <button onclick="showPage('offers')">Offers</button>
+        <button onclick="showPage('about')">About</button>
+        <button onclick="showPage('contact')">Contact</button>
+        <button onclick="showPage('myOrders')">My Orders</button>
+        <brk>
+        <button onclick="showPage('cart')" class="cart-nav-btn">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+        </brk>
+    </nav>
+
+</header>
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+    <div class="hero-container">
+
+        <!-- LEFT SIDE TEXT -->
+        <div class="hero">
+            <p class="tagline">FRESH • NATURAL • HEALTHY</p>
+
+            <h1>Welcome to<br>
+                <span>Fresh Basket</span>
+            </h1>
+
+            <p>Fresh Fruits, Vegetables & Traditional Pickles</p>
+
+            <button onclick="showPage('products')" class="main-btn">
+                Explore Products
+            </button>
+        </div>
+
+        <!-- RIGHT SIDE IMAGE -->
+        <div class="hero-image">
+            <img src="images/fruits.png"
+                 alt="Fresh Fruits Vegetables and Pickles">
+        </div>
+
+    </div>
+
+    <div class="home-info">
+        <h2>Freshness Delivered Daily</h2>
+        <p>Discover nature's goodness with Fresh Basket.</p>
+
+        <div class="features">
+            <div>🍎<h3>Fresh Fruits</h3></div>
+            <div>🥦<h3>Healthy Vegetables</h3></div>
+            <div>🥭<h3>Tasty Pickles</h3></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- PRODUCTS PAGE -->
+
+<section class="page" id="products">
+    <h1 class="page-title">Our Products</h1>
+
+    <div class="filters">
+        <button onclick="filterProducts('All')">All</button>
+        <button onclick="filterProducts('Fruits')">Fruits</button>
+        <button onclick="filterProducts('Vegetables')">Vegetables</button>
+        <button onclick="filterProducts('Pickles')">Pickles</button>
+    </div>
+
+    <div class="product-grid" id="productList"></div>
+</section>
+
+<!-- OFFERS PAGE -->
+
+<section class="page" id="offers">
+
+    <h1 class="page-title">Special Offers</h1>
+
+    <div class="offer-grid">
+
+        <div class="offer-card" onclick="showOfferProducts('Fruits')">
+            <h2>🍎 Fruits </h2>
+            <h1>10% OFFER</h1>
+        </div>
+
+        <div class="offer-card" onclick="showOfferProducts('Vegetables')">
+            <h2>🥦 Vegetables</h2>
+            <h1>15% OFFER</h1>
+        </div>
+
+        <div class="offer-card" onclick="showOfferProducts('Pickles')">
+            <h2>🥭 Pickles</h2>
+            <h1>12% OFFER</h1>
+        </div>
+
+    </div>
+
+    <div id="offerProducts" class="product-grid"></div>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section class="page" id="about">
+
+    <div style="padding:35px 20px; background:#fff8e9;">
+
+        <!-- ABOUT HERO -->
+
+        <div style="display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:25px;">
+
+            <div style="max-width:450px;">
+                <h1 style="color:#a51e25; font-size:40px;">
+                    More Than Just A Basket!
+                </h1>
+
+                <p style="font-size:18px; line-height:1.8;">
+                    Welcome to Fresh Basket, where freshness meets
+                    happiness. We bring nature's goodness, healthy
+                    vegetables and traditional pickle flavours
+                    together in one place.
+                </p>
+
+                <h3 style="color:#287a40;">
+                    Fresh Choices. Happy Families.
+                </h3>
+            </div>
+
+            <div>
+                <img src="images/fruits.png"
+                     style="width:350px; max-width:100%; border-radius:25px;">
+            </div>
+
+        </div>
+
+        <!-- OUR STORY -->
+
+        <div style="background:white; padding:35px; margin-top:35px; border-radius:20px; text-align:center;">
+
+            <h1 style="color:#a51e25;">The Fresh Basket Story</h1>
+
+            <p style="font-size:17px; line-height:1.9;">
+                We believe that fresh food makes every day better.
+                Fresh Basket brings together fresh fruits, quality
+                vegetables and traditional pickles to make your
+                everyday shopping special.
+                Our aim is to bring freshness and happiness
+                to every home.
+            </p>
+
+        </div>
+
+        <!-- OUR WORLD -->
+
+        <h1 style="text-align:center; color:#a51e25; margin-top:40px;">
+            A World Full of Freshness
+        </h1>
+
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:20px;">
+
+            <div style="width:280px; background:#eaf5e4; padding:15px; border-radius:18px; text-align:center;">
+                <h1>🍎</h1>
+                <h2>Fruitful Happiness</h2>
+                <p>Nature's sweetness for your everyday life.</p>
+            </div>
+
+            <div style="width:280px; background:#fff0d8; padding:15px; border-radius:18px; text-align:center;">
+                <h1>🥦</h1>
+                <h2>Green Goodness</h2>
+                <p>Healthy choices for a healthier lifestyle.</p>
+            </div>
+
+            <div style="width:280px; background:#fce6e6; padding:15px; border-radius:18px; text-align:center;">
+                <h1>🥭</h1>
+                <h2>Taste of Tradition</h2>
+                <p>Traditional pickle flavours in every bite.</p>
+            </div>
+
+        </div>
+
+        <!-- BRAND MESSAGE -->
+
+        <div style="background:#287a40; color:white; padding:40px 20px; margin-top:40px; border-radius:20px; text-align:center;">
+
+            <h1>Bringing Nature Closer to You 🌿</h1>
+
+            <p style="font-size:18px;">
+                Freshness is not just what we sell.
+                It's the happiness we share!
+            </p>
+
+            <h3>Fresh Basket & Pickles</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section class="page" id="contact">
+
+    <div class="contact-layout">
+
+        <!-- LEFT SIDE LOGO -->
+        <div class="contact-brand">
+
+            <div class="logo">
+                <div class="basket-logo">
+                    <div class="basket-handle"></div>
+
+                    <div class="basket-items">
+                        <span>🍎</span>
+                        <span>🍊</span>
+                        <span>🍇</span>
+                        <span>🥕</span>
+                        <span>🍅</span>
+                        <span>🥒</span>
+                        <span>🥭</span>
+                        <span>🍋</span>
+                        <span>🫙</span>
+                    </div>
+
+                    <div class="basket-body"></div>
+                </div>
+
+                <div class="logo-text">
+                    <h2>Fresh Basket</h2>
+                    <span>&PICKLES</span>
+                </div>
+            </div>
+
+            <h1>Fresh Basket & Pickles</h1>
+            <h3>Traditional Taste, Natural Goodness!</h3>
+
+            <p>
+                Enjoy the authentic taste of traditional homemade
+                pickles. Fresh ingredients, delicious flavours
+                and quality in every jar.
+            </p>
+
+            <div class="brand-details">
+                <p>🥭 Traditional Mango Pickles</p>
+                <p>🍋 Fresh Lemon Pickles</p>
+                <p>🫙 Homemade Special Pickles</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE CONTACT DETAILS -->
+        <div class="contact-box">
+
+            <h1>Contact Us</h1>
+            <p>Get in touch with us!</p>
+
+            <form id="contactForm">
+
+                <label>Full Name</label>
+                <input type="text" id="contactName"
+                       placeholder="Enter your name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="contactEmail"
+                       placeholder="Enter your email" required>
+
+                <label>Address</label>
+                <textarea id="contactAddress"
+                          placeholder="Enter your address" required></textarea>
+
+                <label>Phone Number</label>
+                <input type="tel" id="contactPhone"
+                       placeholder="Enter phone number"
+                       pattern="[0-9]{10}" required>
+
+                <label>Message</label>
+                <textarea id="contactMessage"
+                          placeholder="Write your message"
+                          required></textarea>
+
+                <button type="submit" class="main-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CART PAGE -->
+
+<section class="page" id="cart">
+    <h1 class="page-title">Your Shopping Cart</h1>
+    <div id="cartItems"></div>
+    <h2 id="cartTotal">Total: ₹0</h2>
+    <button class="main-btn" onclick="openCheckout()">
+        Proceed to Order
+    </button>
+</section>
+
+<!-- MY ORDERS PAGE -->
+
+<section class="page" id="myOrders">
+
+    <h1 class="page-title">My Orders</h1>
+
+    <div id="myOrdersList"></div>
+
+</section>
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal" id="checkoutModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeCheckout()">
+            &times;
+        </button>
+
+        <h2>Customer Details</h2>
+
+        <form id="checkoutForm">
+
+            <label>Full Name</label>
+            <input type="text" id="customerName"
+                   placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone"
+                   placeholder="Enter 10 digit number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customerEmail"
+                   placeholder="Enter your email" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customerAddress"
+                      placeholder="Enter your address"
+                      required></textarea>
+
+            <label>Payment Method</label>
+            <select id="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="UPI">UPI</option>
+            </select>
+
+            <!-- DUMMY UPI SCANNER -->
+
+            <div id="upiSection" style="display:none; text-align:center; margin:20px 0;">
+
+                <h3>Scan & Pay</h3>
+                <p>Scan this QR Code (Demo Only)</p>
+
+                <div style="
+                    display:inline-block;
+                    padding:15px;
+                    background:white;
+                    border:2px solid #333;
+                    border-radius:10px;
+                    font-size:30px;
+                    line-height:1.2;
+                    letter-spacing:5px;
+                ">
+                    ▦ ▪ ▦ ▪ ▦<br>
+                    ▪ ▦ ▪ ▦ ▪<br>
+                    ▦ ▪ ▦ ▪ ▦<br>
+                    ▪ ▦ ▪ ▦ ▪<br>
+                    ▦ ▪ ▦ ▪ ▦
+                </div>
+
+                <p style="color:green;">Demo QR Scanner</p>
+                <p>Fresh Basket UPI Payment</p>
+
+            </div>
+
+            <label>Message</label>
+            <textarea id="orderMessage"
+                      placeholder="Enter your message"></textarea>
+
+            <h3 id="checkoutTotal">Total Amount: ₹0</h3>
+
+            <button type="submit" class="main-btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SUCCESS -->
+
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <h1>🎉 Order Successful!</h1>
+        <p id="successMessage"></p>
+        <button class="main-btn" onclick="finishOrder()">
+            Continue Shopping
+        </button>
+    </div>
+</div>
+
+<footer>
+    <h2>🥭🥦 Fresh Basket</h2>
+    <p>Fresh Fruits • Vegetables • Pickles</p>
+    <p>© 2026 Fresh Basket</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
